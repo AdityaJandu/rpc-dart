@@ -28,8 +28,8 @@ Add `trpc_flutter` and `trpc_dart` to your `pubspec.yaml`:
 dependencies:
   flutter:
     sdk: flutter
-  trpc_dart: ^0.3.0
-  trpc_flutter: ^0.3.0
+  trpc_dart: ^1.0.0
+  trpc_flutter: ^1.0.0
 ```
 
 Then run:

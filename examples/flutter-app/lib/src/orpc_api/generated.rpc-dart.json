@@ -1,6 +1,6 @@
 {
   "irHash": "sha256-c91b215c7768364c6f55a5a82826b6a9966be75461211f4f7dda5463217d026e",
-  "generatorVersion": "0.3.0",
+  "generatorVersion": "1.0.0",
   "protocol": {
     "kind": "orpc",
     "version": "1",
@@ -9,79 +9,79 @@
   "files": [
     {
       "path": "api.dart",
-      "contentSha256": "14e48b5779252688c38e343d153ef86b9937d5f746dc3ce30505ee6f439f598e"
+      "contentSha256": "16000050f509dffecacc163bd22440bc0d799a44c4dd432caf941266eebd4f7e"
     },
     {
       "path": "models/planet_create_input.dart",
-      "contentSha256": "b1366eff02cb7b9f0b04ad4f6cf20c7b0d7fbbc7c3c1dff9147883f65a8062e1"
+      "contentSha256": "66013bf3c7e6e7c4860181f8902daac95e28cb4e5921dda8a57312ef7802bbb1"
     },
     {
       "path": "models/planet_create_output.dart",
-      "contentSha256": "0d271cf479d0c95c875219068fe88ac0b48f08107f7642b09400d0cd570e28f0"
+      "contentSha256": "c0a796489dbc667ed58ed78ae741369b7b3416ce237190e25607624ac7d3f122"
     },
     {
       "path": "models/planet_find_error.dart",
-      "contentSha256": "88a68645262f23752a5faa5f754c212869782de1f6a345b4a164342ccb2a09f8"
+      "contentSha256": "a4329efaec5c48d4e9135dbc076b04567596f376adf496b8701712f376beef33"
     },
     {
       "path": "models/planet_find_input.dart",
-      "contentSha256": "79bee83158ab952b2c96b7cf56beb653d67101f4c08d1b63004ffb6f78c27610"
+      "contentSha256": "31cfa5562c671576c7d8746a5c1b778bd48a7f16d32bd657cbe2e678ec6c8eea"
     },
     {
       "path": "models/streams_ticks_input.dart",
-      "contentSha256": "02736adcefcc010016d4cc956c452c9a63033b1bfde598088cd546e6232e5636"
+      "contentSha256": "173d1d801cad13318914a631479952d3e8fd6b0b23bc1826967f68715fb57614"
     },
     {
       "path": "models/streams_ticks_output.dart",
-      "contentSha256": "76b6a9a3d7427273dd21cd773f4087d4e23f3e3c1b352ef4f208c438d195ce92"
+      "contentSha256": "95005eead2351d7a340ba1e02aaaa3b86a0c68f70003a2724f67af6a280e3276"
     },
     {
       "path": "models/uploads_avatar_input.dart",
-      "contentSha256": "b2e66ad460de0235b982e53115e662dc6cdd9cce39631d6367cf3500feff567c"
+      "contentSha256": "058080f6f61834934b862b089a3547a42dd7ed194ec713122316b6db05a8dcf2"
     },
     {
       "path": "models/uploads_avatar_output.dart",
-      "contentSha256": "f7a970a712a7f5d05c78d526de5134d0c0e2a45f9f4384a63430b60add3b8172"
+      "contentSha256": "71c4b99ee1af5fae318351b08f3640208bc33cc3ec47f9f7518fcbe0e9068df6"
     },
     {
       "path": "procedures/files_download.dart",
-      "contentSha256": "0acaba2bfd0234904d363c592d03d976ceacc62b890271d0a03cc549f646c92f"
+      "contentSha256": "b89535ccf08848836f51ab70a496eca942f99f40ec3c5f7889a0993586a7f0dc"
     },
     {
       "path": "procedures/files_stream.dart",
-      "contentSha256": "3e02636e1bcb5667c98ec8bd37cbd86d3c59a2c43ac46265040929a1808ff026"
+      "contentSha256": "9a1ce47654c05411c9ccdc673ec57f9dbbf5731c8c1fb80bedde4721791465b4"
     },
     {
       "path": "procedures/planet_create.dart",
-      "contentSha256": "a545e1c00718bdc68b680fc87d02388b0d4135be8a5bad6c9e71922615c69aa1"
+      "contentSha256": "104fa3cdd36094b91fa4f2b87b04c19a3e89990a8c51e4efbcb1d26903146e9d"
     },
     {
       "path": "procedures/planet_find.dart",
-      "contentSha256": "dc5bfb4f8f2995b1f0f9e9fb6d25087e509b7881cd38097cc36053920ff4a422"
+      "contentSha256": "39561fe1bcf4bc4bb1e9e527915dd8792c20eef3b9a47f9933bcdad738bf1bfe"
     },
     {
       "path": "procedures/streams_ticks.dart",
-      "contentSha256": "5739fdf5db0a01c548c62b0d3540f45e9e0ff399f664d66b9732994f147f526a"
+      "contentSha256": "efb20444b6d9cdf2edd05a8c9ff319a78d5679e45001b0b0cdd50fc88ddc97da"
     },
     {
       "path": "procedures/uploads_avatar.dart",
-      "contentSha256": "28e7fe67922ea43517139d7e77cb0ab3db70630146c37bc9836e9f1b915ffb7f"
+      "contentSha256": "02b8c28a691f4749d8f02a63f3490110d56a6ef58fdc6c3f87d82f03ee10afe5"
     },
     {
       "path": "routers/files_router.dart",
-      "contentSha256": "1af64902c8985aebb3606fd446e55806a8370d8d1c322d1423949aaf10219fab"
+      "contentSha256": "c99847342edbcdbc1d56819b5af10e3035aed53ade266ac736f6656bef3d4474"
     },
     {
       "path": "routers/planet_router.dart",
-      "contentSha256": "9681b8b5380ea47a1d8c15c3d73e8f2e71cd0f5f8aa8dcf9477d0e02ab46b412"
+      "contentSha256": "ea4357110361edda79d927fe0809618a1eaeda02978d66d2c403ce1e64cb44c8"
     },
     {
       "path": "routers/streams_router.dart",
-      "contentSha256": "5084b77b090aad409c208493348c0063f04f9ea2829615dc3aaca021e7af83b3"
+      "contentSha256": "15545b8b7ff29ef50ad4968e2051b7a4462d5955921b0f8c600ce2b5a8245bfd"
     },
     {
       "path": "routers/uploads_router.dart",
-      "contentSha256": "c9069d641efcd0a3422ffda22f7d16abb9351c3aad116863983b3531de26a08d"
+      "contentSha256": "7f1a415a60638810499fe8eca9cf77e09a1d722b7eab68663f45e4a8c40a72ce"
     }
   ],
   "diagnostics": [],

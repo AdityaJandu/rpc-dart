@@ -1,7 +1,7 @@
 {
   "name": "rpc-dart",
-  "version": "0.3.0",
-  "description": "TypeScript-to-Dart bindings generator for tRPC v11 backends.",
+  "version": "1.0.0",
+  "description": "TypeScript-to-Dart bindings generator for tRPC v11 and oRPC backends.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -10,8 +10,12 @@
   },
   "files": [
     "dist",
-    "bin"
+    "bin",
+    "CHANGELOG.md"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

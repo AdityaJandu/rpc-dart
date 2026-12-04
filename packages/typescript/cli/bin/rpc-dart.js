@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import path from 'node:path';
 import {
   checkContract,
   cleanGenerated,
@@ -34,6 +33,8 @@ function flagsObject() {
     out: flag('out'),
     transformer: flag('transformer'),
     adapter: flag('adapter'),
+    baseline: flag('baseline'),
+    dartPackage: flag('dart-package'),
   };
 }
 
@@ -43,17 +44,16 @@ function policiesFrom(target) {
 
 async function main() {
   const cwd = process.cwd();
-  const configsDir = cwd;
 
   switch (command) {
     case 'generate': {
-      const targets = await resolveTargets(configsDir, flagsObject());
+      const targets = await resolveTargets(cwd, flagsObject());
       for (const target of targets) {
         const result = await generate({
           tsconfigPath: target.tsconfigPath,
           entryFile: target.entry,
           exportName: target.exportName,
-          outDir: path.resolve(cwd, target.dart?.outDir ?? 'lib/src/api'),
+          outDir: target.outDir,
           adapter: target.adapter,
           transformer: target.transformer,
           policies: policiesFrom(target),
@@ -69,13 +69,14 @@ async function main() {
       return;
     }
     case 'watch': {
-      const targets = await resolveTargets(configsDir, flagsObject());
+      const targets = await resolveTargets(cwd, flagsObject());
       for (const target of targets) {
+        const label = target.name ? `[${target.name}] ` : '';
         const session = new WatchSession({
           tsconfigPath: target.tsconfigPath,
           entryFile: target.entry,
           exportName: target.exportName,
-          outDir: path.resolve(cwd, target.dart?.outDir ?? 'lib/src/api'),
+          outDir: target.outDir,
           adapter: target.adapter,
           transformer: target.transformer,
           policies: policiesFrom(target),
@@ -83,10 +84,10 @@ async function main() {
           onCycle: (cycle) =>
             console.log(
               cycle.changed
-                ? `[watch] re-emitted ${cycle.written} files in ${cycle.durationMs}ms (${cycle.hash.slice(0, 15)})`
-                : `[watch] contract unchanged in ${cycle.durationMs}ms`,
+                ? `[watch] ${label}re-emitted ${cycle.written} files in ${cycle.durationMs}ms (${cycle.hash.slice(0, 15)})`
+                : `[watch] ${label}contract unchanged in ${cycle.durationMs}ms`,
             ),
-          onError: (error) => console.error(`[watch] transient error: ${error.message}`),
+          onError: (error) => console.error(`[watch] ${label}transient error: ${error.message}`),
         });
         session.start();
       }
@@ -94,23 +95,24 @@ async function main() {
       return;
     }
     case 'check': {
-      const targets = await resolveTargets(configsDir, flagsObject());
+      const targets = await resolveTargets(cwd, flagsObject());
       let drift = false;
       for (const target of targets) {
+        const label = target.name ? ` [${target.name}]` : '';
         const result = await checkContract({
           tsconfigPath: target.tsconfigPath,
           entryFile: target.entry,
           exportName: target.exportName,
-          outDir: path.resolve(cwd, target.dart?.outDir ?? 'lib/src/api'),
+          outDir: target.outDir,
           adapter: target.adapter,
           transformer: target.transformer,
           policies: policiesFrom(target),
         });
         if (result.ok) {
-          console.log('check: generated bindings are up to date');
+          console.log(`check${label}: generated bindings are up to date`);
         } else {
           drift = true;
-          console.error('check: drift detected');
+          console.error(`check${label}: drift detected`);
           for (const problem of result.problems) {
             console.error(`  - ${problem}`);
           }
@@ -120,37 +122,47 @@ async function main() {
       return;
     }
     case 'diff': {
-      const targets = await resolveTargets(configsDir, flagsObject());
+      const targets = await resolveTargets(cwd, flagsObject());
+      let anyBreaking = false;
       for (const target of targets) {
+        const label = target.name ? `[${target.name}] ` : '';
         const result = await diffContract({
           tsconfigPath: target.tsconfigPath,
           entryFile: target.entry,
           exportName: target.exportName,
           adapter: target.adapter,
           transformer: target.transformer,
-          baselinePath: path.resolve(cwd, flag('baseline') ?? 'ir.snapshot.json'),
+          policies: policiesFrom(target),
+          baselinePath: target.baselinePath,
           updateBaseline: hasFlag('update-baseline'),
         });
         for (const entry of result.entries) {
-          console.log(`${entry.breaking ? 'BREAKING' : 'ok      '}  ${entry.kind}  ${entry.path}  ${entry.detail}`);
+          const impact = entry.impact ? ` [${entry.impact}]` : '';
+          console.log(
+            `${entry.breaking ? 'BREAKING' : 'ok      '}  ${label}${entry.kind}${impact}  ${entry.path}  ${entry.detail}`,
+          );
         }
-        console.log(`diff: ${result.breakingCount} breaking, ${result.nonBreakingCount} non-breaking`);
-        if (result.hasBreaking && hasFlag('fail-on-breaking')) {
-          process.exitCode = 4;
-        }
+        console.log(
+          `diff ${label}(${target.baselinePath}): ${result.breakingCount} breaking, ${result.nonBreakingCount} non-breaking`,
+        );
+        if (result.hasBreaking) anyBreaking = true;
+      }
+      if (anyBreaking && hasFlag('fail-on-breaking')) {
+        process.exitCode = 4;
       }
       return;
     }
     case 'clean': {
-      const targets = await resolveTargets(configsDir, flagsObject());
+      const targets = await resolveTargets(cwd, flagsObject());
       for (const target of targets) {
-        const result = cleanGenerated(path.resolve(cwd, target.dart?.outDir ?? 'lib/src/api'));
-        console.log(`clean: removed ${result.removed.length} owned files`);
+        const label = target.name ? ` [${target.name}]` : '';
+        const result = cleanGenerated(target.outDir);
+        console.log(`clean${label}: removed ${result.removed.length} owned files`);
       }
       return;
     }
     case 'doctor': {
-      const targets = await resolveTargets(configsDir, flagsObject());
+      const targets = await resolveTargets(cwd, flagsObject());
       for (const target of targets) {
         const label = target.name ? `[${target.name}] ` : '';
         const checks = await doctorChecks({
@@ -158,11 +170,9 @@ async function main() {
           entryFile: target.entry,
           exportName: target.exportName,
           adapter: target.adapter,
-          dartPackagePath: flag('dart-package')
-            ? path.resolve(cwd, flag('dart-package'))
-            : target.dart?.packagePath
-              ? path.resolve(cwd, target.dart.packagePath)
-              : undefined,
+          transformer: target.transformer,
+          policies: policiesFrom(target),
+          dartPackagePath: target.dartPackagePath,
         });
         let failing = false;
         for (const check of checks) {
@@ -176,9 +186,24 @@ async function main() {
     case 'init': {
       const result = await initWorkspace(cwd, { flutterDirs: [] });
       console.log(`init: wrote ${result.configPath}`);
+      if (result.config.tsconfig) {
+        console.log(`  tsconfig: ${result.config.tsconfig}`);
+      }
       console.log(`  entry: ${result.config.entry}`);
       console.log(`  exportName: ${result.config.exportName}`);
       console.log(`  dart.outDir: ${result.config.dart.outDir}`);
+      if (result.detected.routerCandidates.length > 1) {
+        console.log('  note: multiple router candidates detected (selected first):');
+        for (const candidate of result.detected.routerCandidates) {
+          console.log(`    - ${candidate}`);
+        }
+      }
+      if (result.detected.flutterDirs.length > 1) {
+        console.log('  note: multiple Dart/Flutter targets detected (selected first):');
+        for (const dir of result.detected.flutterDirs) {
+          console.log(`    - ${dir}`);
+        }
+      }
       return;
     }
     default:

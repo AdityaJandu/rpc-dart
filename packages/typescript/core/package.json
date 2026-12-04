@@ -1,13 +1,17 @@
 {
   "name": "@rpc-dart/core",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Contract IR types, canonical serialization, and structured diagnostics for rpc-dart.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

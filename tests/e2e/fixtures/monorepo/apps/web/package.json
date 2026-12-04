@@ -1,0 +1,16 @@
+{
+  "name": "@acme/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@acme/api-client": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "scripts": {
+    "build": "esbuild src/app.ts --bundle --format=iife --platform=browser --target=es2022 --minify --outfile=dist/bundle.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

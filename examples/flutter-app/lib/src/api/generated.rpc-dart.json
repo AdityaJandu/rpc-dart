@@ -1,6 +1,6 @@
 {
   "irHash": "sha256-5cdf736c7b39b215aa9d6c572219289254392523dbbc6ea4564c2ab31a8ec6b9",
-  "generatorVersion": "0.3.0",
+  "generatorVersion": "1.0.0",
   "protocol": {
     "kind": "trpc",
     "version": "11",
@@ -9,103 +9,103 @@
   "files": [
     {
       "path": "api.dart",
-      "contentSha256": "c06ab06b52fe54ff289198d842dadc7ae0f2e8a1cc0c28527b5f70972371f8f2"
+      "contentSha256": "dfec7ac504a45e528e26cf22d52a72cbc0c9c6f6472984ddfc0f487e9ac91a2f"
     },
     {
       "path": "models/health_output.dart",
-      "contentSha256": "f00cc80965aca80e2df40f92715a2a3a574ff051ede74ecc009d6c9373275c5f"
+      "contentSha256": "68ee23a385c0a7b42600682af10f69f15cd9154ad074c4ac7aa081c39440dc3a"
     },
     {
       "path": "models/posts_list_input.dart",
-      "contentSha256": "85e45a6b33bd02b0f80e7c26502b089b4cf77dc7b23a734399da65f40cbc6a38"
+      "contentSha256": "6c0b9acfd959d3d34893fce53c87ff4f2ace2124b5d28e3427b60ef432733207"
     },
     {
       "path": "models/posts_list_input_sort.dart",
-      "contentSha256": "247f9fb0d445990a1a0a9e5bad53036e6e05b402223178fa74ccf1c2fe241a54"
+      "contentSha256": "9715ca1cc83fe6baa4eb3ae946e931ce8e73e5919dfa03097947e124f9e62904"
     },
     {
       "path": "models/posts_list_output.dart",
-      "contentSha256": "a1703332e509c449b8a6f3e13069736a04f6f6927415c60780a936c6ad8fe877"
+      "contentSha256": "29241bb056820bf91c7af5a5103c79775f0938add0980232eb40926f8e56906b"
     },
     {
       "path": "models/posts_list_output_items_item.dart",
-      "contentSha256": "264d07966ba4464aed16eec903a804bf46e86916eafaaf8445b2612bdaa498e1"
+      "contentSha256": "fd6af89731dbf1cec91ce397c1b35e8dc58c510e7566b226b034ddbf8affd31d"
     },
     {
       "path": "models/streams_on_activity_feed_input.dart",
-      "contentSha256": "5da493d1f58e9cf0efd1f7bacefde7f78f7f1553a4bf0e967e64e79fa938c65c"
+      "contentSha256": "fb3c16155cea4bf84393091271752904830766099182e6a231b8515d47cea254"
     },
     {
       "path": "models/streams_on_activity_feed_output.dart",
-      "contentSha256": "46f6962ff67d8d364188ed94b7d289322888832837fd9131a5baa67e08a4e526"
+      "contentSha256": "de1cf1248b656cd373238cc0ddd2e9965d7d39a37e8ba9507cbb2aab06968705"
     },
     {
       "path": "models/streams_on_server_tick_output.dart",
-      "contentSha256": "3c6d9d275b1881b35c928ecc11c7554988162ffa59f59bfedb6a2bba14489de6"
+      "contentSha256": "81217c4a4e408b1cee50309cd2539a32ab47b9417c171127bbc7ab0ccee13a2a"
     },
     {
       "path": "models/streams_push_activity_input.dart",
-      "contentSha256": "dcfad9728c4b53a4fb52526d43a46073d9f0e3d04bc6555766e7ee16b465d962"
+      "contentSha256": "642a9daeecd8fe3c3f28588743ce2860593805ac14b2cd99c8dc436991334a06"
     },
     {
       "path": "models/user_get_by_id_input.dart",
-      "contentSha256": "3746b04a19ee4f0f7c178b8012e1c9a810503df819a54677efcad39f3bb428fd"
+      "contentSha256": "fd3f1f4afc77b72cccd1efa7acb102f231c6e24cde3a1fa11aca0224620a14ce"
     },
     {
       "path": "models/user_get_by_id_output.dart",
-      "contentSha256": "a98b536aaa91988f70218e94ff08e6ad2cb89db0649c49cb4746c90a85ba83cb"
+      "contentSha256": "8f8e38a3b02d4e4b81a35818ba447676206f461a3277c6d8e2b3aa499ef2c819"
     },
     {
       "path": "models/user_get_by_id_output_receipt.dart",
-      "contentSha256": "1f3a82b0a2756c8297fa3eff5b6b810c088ec15f753e5be43398f9213809d20c"
+      "contentSha256": "bf272fd30dbaaec2a352414d90abe57efe1ae7f2a7fb31cebf38fa198c05588d"
     },
     {
       "path": "models/user_update_input.dart",
-      "contentSha256": "c1f63c056221d092c7210654498f5efbd4739b81400a4a995bb1b0523b78f6b5"
+      "contentSha256": "7eef739b3808ac4476b9448398ce4da0161298085efc0afb04662e4a8ead6bfc"
     },
     {
       "path": "procedures/health.dart",
-      "contentSha256": "396f30443da682c1edf4a8d47c9d9bcf01afc1679679648f4795568c25cbf509"
+      "contentSha256": "7c560f97e225a12a827a9f61d8e7c815db9dd6659deead3026cdef121ccac43c"
     },
     {
       "path": "procedures/posts_list.dart",
-      "contentSha256": "92b7e77215b4afe31fd373837274cc2f388635be744f2c1f709ed8dd3d78e193"
+      "contentSha256": "dae478197089f1518f2e98af3848e071222f51ec51815ace0b8e0415ed9f1d4c"
     },
     {
       "path": "procedures/streams_on_activity_feed.dart",
-      "contentSha256": "e63ad0258d1a2ab31d88554af04cf1f0367613ddb6d1946d656e2bcf56a6bf02"
+      "contentSha256": "c402abc643934aca040e37c2d0ca5c55265eff4f0041644b6eacd69684d689e7"
     },
     {
       "path": "procedures/streams_on_server_tick.dart",
-      "contentSha256": "291b7a3bfeb7c3ace8a659cb8fa6885f7ba865ca7551f1ec524eaf9f1c96ee35"
+      "contentSha256": "a937f1dd6d18c4f2b1c8668794eafd69f8773fd9452b6bba17e29cf0f1578ee8"
     },
     {
       "path": "procedures/streams_push_activity.dart",
-      "contentSha256": "f1646e796bee707585cdec6f1937a2b15b787a91717bbe61582b29592bdf1b59"
+      "contentSha256": "8c3db3458fd3b3ecdb5101cf96f98f4b0a06ce6169ef7196f6c2246fb7741526"
     },
     {
       "path": "procedures/user_get_by_id.dart",
-      "contentSha256": "de79809df68de7833e18eba9a3f29b5422ad9890f4a12bf649abd20e98942c75"
+      "contentSha256": "ce694842f6d7e43f32beede303797816ffd134f995e59b117c60722cad5a11d3"
     },
     {
       "path": "procedures/user_me.dart",
-      "contentSha256": "af6c93452b172612ba7cf8da4208447e13281c6dabbacc9858d93ec9021ed9a5"
+      "contentSha256": "98fd7c79fed5f5f890666fd86ffd433433524ec2db17d1dae50205912ac34577"
     },
     {
       "path": "procedures/user_update.dart",
-      "contentSha256": "f474b7e5e62ea858783c1b3721c1f1a4ca1425e7284c17c5d7c01630e43ac93e"
+      "contentSha256": "6448a46e04548686945a5b3699401df74f1b263d4c6f0846f4c1809848a63b41"
     },
     {
       "path": "routers/posts_router.dart",
-      "contentSha256": "119e0ff93741f53a362776bc2f71984bda58ba71fa6a7cdbe430d83788e48171"
+      "contentSha256": "ab78889847f9b178d30ed5d8d74039774237d323f45e9543dad1b14dfd5f1f74"
     },
     {
       "path": "routers/streams_router.dart",
-      "contentSha256": "463105623423999152928ffb9c69cf1bf36734a1df6abbb93d3171d4622ff162"
+      "contentSha256": "b089614a0935dda73ef704e03536e099b2062543e782631043b2eb71ae94bfa3"
     },
     {
       "path": "routers/user_router.dart",
-      "contentSha256": "353171199663ddf234a7bc4e2115892250db8dc6349345c5b4d56c7259f83fe2"
+      "contentSha256": "b84620bfedbfe35c3593c0d46f1abc971893eb2254181370b35c49ee81b940f8"
     }
   ],
   "diagnostics": [],

@@ -197,6 +197,9 @@ void main() {
 describe('analyzer gate: generated oRPC bindings compile against the runtime', () => {
   it('dart analyze --fatal-infos --fatal-warnings reports zero issues', () => {
     if (!dartAvailable) {
+      if (process.env.CI || process.env.RPC_DART_REQUIRE_DART === '1') {
+        throw new Error('dart SDK is required in CI but was not found on PATH');
+      }
       console.warn('dart SDK not on PATH - skipping analyzer gate');
       return;
     }
@@ -222,6 +225,9 @@ describe('analyzer gate: generated oRPC bindings compile against the runtime', (
 
   it('fromException decodes object, scalar, missing, and unknown data at runtime', () => {
     if (!dartAvailable) {
+      if (process.env.CI || process.env.RPC_DART_REQUIRE_DART === '1') {
+        throw new Error('dart SDK is required in CI but was not found on PATH');
+      }
       console.warn('dart SDK not on PATH - skipping bridge runtime gate');
       return;
     }

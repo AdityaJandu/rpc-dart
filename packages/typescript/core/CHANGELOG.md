@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release (`1.0.0` lockstep across all 9 npm and pub.dev packages).
+- Fixed `TypeClassifier` for optional/nullable `boolean` fields (`flag?: boolean`, `boolean | null`) and nullable literal/discriminated unions (previously threw `RPCDART0201`).
+- Packaged `CHANGELOG.md` and explicit `engines.node >= 20` metadata.
+
 ## 0.3.0
 
 - Contract IR binary primitives: `Bytes` (Uint8Array/ArrayBuffer/Buffer), `File` (File/Blob), and `ByteStream` (ReadableStream<Uint8Array>) join `PrimitiveName`.

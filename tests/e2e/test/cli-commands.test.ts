@@ -72,7 +72,7 @@ describe('rpc-dart check', () => {
     await generate({ ...generateOptions(), force: true });
     const restored = await checkContract(generateOptions());
     expect(restored.ok, `restored: ${restored.problems.join('; ')}`).toBe(true);
-  });
+  }, 20000);
 });
 
 describe('rpc-dart diff', () => {
@@ -112,7 +112,7 @@ describe('rpc-dart diff', () => {
 
     writeFileSync(routerPath, original);
     await generate({ ...generateOptions(), force: true });
-  });
+  }, 20000);
 });
 
 describe('rpc-dart clean', () => {

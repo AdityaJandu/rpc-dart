@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release (`1.0.0` lockstep across all 9 npm and pub.dev packages).
+- Scoped sealed union variant class names to their enclosing union so multiple oRPC procedures sharing an error code (e.g. `RECORD_NOT_FOUND`) never collide with `ambiguous_export` in Dart.
+- Generated Dart now emits `@override` on generated `watch(...)` methods and flow-control braces in `toJson()` so generated trees pass strict `dart analyze --fatal-infos --fatal-warnings` under default `package:lints/recommended.yaml`.
+- Packaged `CHANGELOG.md` and explicit `engines.node >= 20` metadata.
+
 ## 0.3.0
 
 - Binary emission: `Bytes` fields decode through `RpcJson.asBytes`, `File` fields through `RpcJson.asFile`; root-binary unary procedures emit direct `Uint8List` / `RpcFile` signatures, and `ByteStream` outputs emit streaming methods (`RpcByteStream`) with zero `as` casts.

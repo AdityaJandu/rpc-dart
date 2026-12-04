@@ -8,12 +8,12 @@ Prerequisites, package setup, workspace initialization, and the generation confi
 
 | Requirement | Version | Why |
 |---|---|---|
-| Node.js | ≥ 20 | Runs the `rpc-dart` compiler CLI |
-| TypeScript | ≥ 5.x | Your backend project uses `tsconfig.json` |
-| tRPC | v11.x | The server framework this tool targets |
-| Zod | ≥ 3.25 | Input/output schemas (or any Standard-Schema-compatible validator) |
-| Dart SDK | ≥ 3.6 | The generated bindings and runtime |
-| Flutter | ≥ 3.35 | Optional — only the `trpc_flutter` bridge needs it |
+| Node.js | ≥ 20 (tested on Node 24) | Runs the `rpc-dart` compiler CLI |
+| TypeScript | ≥ 5.x (tested on 5.9.3) | Your backend/API package uses `tsconfig.json` |
+| tRPC or oRPC | tRPC v11.x (tested on 11.28.0) · oRPC 1.x (tested on 1.16.3) | First-class supported backend protocols |
+| Zod / Standard Schema | Zod ≥ 3.25 (or Valibot / ArkType) | Input/output validation |
+| Dart SDK | ≥ 3.6 (tested on 3.10.8) | Generated bindings and pure-Dart runtime |
+| Flutter | ≥ 3.35 (tested on 3.38.9) | Optional — only `trpc_flutter` / `orpc_flutter` need it |
 
 ## Backend: install the CLI
 
@@ -29,11 +29,11 @@ npx rpc-dart watch                  # incremental regeneration next to your dev 
 ```yaml
 dependencies:
   # tRPC backends:
-  trpc_dart: ^0.3.0          # pure Dart runtime (web-safe, no Flutter required)
-  trpc_flutter: ^0.3.0       # optional: ValueListenable bridge for widget trees
+  trpc_dart: ^1.0.0          # pure Dart runtime (web-safe, no Flutter required)
+  trpc_flutter: ^1.0.0       # optional: ValueListenable bridge for widget trees
   # oRPC backends — install the orpc_* facades instead:
-  orpc_dart: ^0.3.0          # oRPC runtime facade over trpc_dart (hides tRPC-only transports)
-  orpc_flutter: ^0.3.0       # optional: orpc_dart + the Flutter ValueListenable bridge
+  orpc_dart: ^1.0.0          # oRPC runtime facade over trpc_dart (hides tRPC-only transports)
+  orpc_flutter: ^1.0.0       # optional: orpc_dart + the Flutter ValueListenable bridge
 ```
 
 oRPC users install the `orpc_dart` / `orpc_flutter` facades (they re-export the

@@ -4,6 +4,7 @@ export { checkContract, type CheckResult } from './commands/check.js';
 export {
   diffContract,
   diffIr,
+  type CompatibilityImpact,
   type DiffEntry,
   type DiffOptions,
   type DiffResult,
@@ -18,6 +19,7 @@ export {
   findConfigFile,
   loadConfigFileAsync as loadConfig,
   resolveTargets,
+  type ResolvedRpcDartTarget,
   type RpcDartConfig,
   type RpcDartTarget,
 } from './config.js';

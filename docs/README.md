@@ -31,9 +31,10 @@ Rename a procedure or change a Zod field on the server: the Dart bindings regene
 | 11 | [oRPC quickstart](guides/orpc-quickstart.md) | oRPC contracts & routers, `OrpcLink`, typed error maps, wire notes |
 | 12 | [File & binary transfers](guides/file-transfers.md) | `RpcFile`, multipart uploads, streaming downloads, progress callbacks |
 | 13 | [Monorepo & CI](guides/monorepo-and-ci.md) | pnpm/Turborepo setup, watch mode, GitHub Actions gates |
-| 14 | [CLI reference](reference/cli.md) | All 7 commands, flags, config schema, exit codes |
-| 15 | [Dart runtime API](reference/dart-runtime-api.md) | `RpcClient`, `RpcOpt`, `RpcResult`, `RpcQueryCache`, `RpcJson`, links |
-| 16 | [Troubleshooting](reference/troubleshooting.md) | Diagnostic codes, doctor checks, common monorepo fixes |
+| 14 | [Migrating to v1.0.0](guides/migrating-to-v1.md) | Upgrading from v0.3.0, config-relative paths, diff & lint changes |
+| 15 | [CLI reference](reference/cli.md) | All 7 commands, flags, config schema, exit codes |
+| 16 | [Dart runtime API](reference/dart-runtime-api.md) | `RpcClient`, `RpcOpt`, `RpcResult`, `RpcQueryCache`, `RpcJson`, links |
+| 17 | [Troubleshooting](reference/troubleshooting.md) | Diagnostic codes, doctor checks, common monorepo fixes |
 
 ## Where to start
 
@@ -44,6 +45,6 @@ Rename a procedure or change a Zod field on the server: the Dart bindings regene
 
 ## Roadmap
 
-See [UPCOMING_TASKS.md](../UPCOMING_TASKS.md) for shipped milestones and upcoming work. Shipped: real-time subscriptions & streaming (v0.2.0), and the oRPC adapter, the `orpc_dart` / `orpc_flutter` facades, and binary/multipart transfers (v0.3.0). Up next: developer tooling & ecosystem (v0.4.0).
+See [UPCOMING_TASKS.md](../UPCOMING_TASKS.md) for shipped milestones and upcoming work. Shipped: v1.0.0 stable release with monorepo hardening for tRPC v11 and oRPC. Up next: post-1.0 developer tooling & ecosystem.
 
 ← [Back to repository root](../README.md) | Next: Installation →

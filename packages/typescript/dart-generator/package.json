@@ -1,13 +1,17 @@
 {
   "name": "@rpc-dart/dart-generator",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Deterministic Dart 3 code generator consuming the rpc-dart Contract IR.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

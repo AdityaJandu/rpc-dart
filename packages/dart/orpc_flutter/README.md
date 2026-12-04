@@ -13,7 +13,7 @@ transports are not re-exported.
 
 ```yaml
 dependencies:
-  orpc_flutter: ^0.3.0
+  orpc_flutter: ^1.0.0
 ```
 
 ## Usage

@@ -62,11 +62,11 @@ export { appRouter };
 ```yaml
 dependencies:
   # tRPC backends:
-  trpc_dart: ^0.3.0          # pure Dart runtime (works on server, CLI, web, VM)
-  trpc_flutter: ^0.3.0       # optional: ValueListenable bridge for Flutter UIs
+  trpc_dart: ^1.0.0          # pure Dart runtime (works on server, CLI, web, VM)
+  trpc_flutter: ^1.0.0       # optional: ValueListenable bridge for Flutter UIs
   # oRPC backends — install the orpc_* facades instead:
-  orpc_dart: ^0.3.0          # oRPC runtime facade over trpc_dart (hides tRPC-only transports)
-  orpc_flutter: ^0.3.0       # optional: orpc_dart + the Flutter ValueListenable bridge
+  orpc_dart: ^1.0.0          # oRPC runtime facade over trpc_dart (hides tRPC-only transports)
+  orpc_flutter: ^1.0.0       # optional: orpc_dart + the Flutter ValueListenable bridge
 ```
 
 oRPC clients install the `orpc_*` facades and import
@@ -277,7 +277,7 @@ Full website-structured documentation lives in [docs/](docs/README.md):
 
 - [Getting started](docs/getting-started/installation.md) — installation, config, [quickstart](docs/getting-started/quickstart.md)
 - [Concepts](docs/README.md#table-of-contents) — how the compiler works, type mapping, links & auth
-- [Guides](docs/README.md#table-of-contents) — vanilla Flutter, BLoC, Provider, Riverpod, [oRPC quickstart](docs/guides/orpc-quickstart.md), [file & binary transfers](docs/guides/file-transfers.md), monorepo & CI
+- [Guides](docs/README.md#table-of-contents) — vanilla Flutter, BLoC, Provider, Riverpod, [oRPC quickstart](docs/guides/orpc-quickstart.md), [file & binary transfers](docs/guides/file-transfers.md), [monorepo & CI](docs/guides/monorepo-and-ci.md), [migrating to v1.0.0](docs/guides/migrating-to-v1.md)
 - [Reference](docs/README.md#table-of-contents) — CLI reference, Dart runtime API, troubleshooting
 - [Roadmap](UPCOMING_TASKS.md) — shipped milestones and upcoming work
 

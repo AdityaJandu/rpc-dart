@@ -43,8 +43,14 @@ check('version-lockstep', () => {
   if (all.some((v) => v !== all[0])) {
     throw new Error(`versions differ: npm [${npm.join(', ')}] dart [${dart.join(', ')}]`);
   }
-  if (!/^\d+\.\d+\.\d+$/.test(all[0] ?? '')) throw new Error(`invalid version: ${all[0]}`);
-  return `all 9 packages at ${all[0]}`;
+  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(all[0] ?? '')) {
+    throw new Error(`invalid semver version: ${all[0]}`);
+  }
+  const releaseTag = process.env.RELEASE_TAG || (process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : '');
+  if (releaseTag && releaseTag !== `v${all[0]}`) {
+    throw new Error(`release tag "${releaseTag}" does not match package version "v${all[0]}"`);
+  }
+  return `all 9 packages at ${all[0]}${releaseTag ? ` (matches tag ${releaseTag})` : ''}`;
 });
 
 // 2. CLI binary + shebang + dist artifacts.
@@ -159,8 +165,9 @@ check('dart-packaging', () => {
       throw new Error(`${pkg}/pubspec.yaml must not contain publish_to: none`);
     }
     const version = /^version:\s*(.+)$/m.exec(pubspec)?.[1]?.trim();
+    const escapedVersion = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     for (const sibling of hosted) {
-      const re = new RegExp(`${sibling}:\\s*\\^${version.replaceAll('.', '\\.')}\\b`);
+      const re = new RegExp(`${sibling}:\\s*\\^${escapedVersion}(?:\\s|$)`);
       if (!re.test(pubspec)) {
         throw new Error(`${pkg}/pubspec.yaml must declare hosted constraint ${sibling}: ^${version}`);
       }
@@ -208,8 +215,12 @@ check('publish-readiness', () => {
       throw new Error(`missing ${example}/rpc-dart.config.json`);
     }
     execSync(`node ${path.relative(cwd, cliBin)} check`, { cwd, stdio: 'pipe' });
+    execSync(`node ${cliBin} check --config ${path.join(example, 'rpc-dart.config.json')}`, {
+      cwd: ROOT,
+      stdio: 'pipe',
+    });
   }
-  return 'manifests complete; zero-flag check passes on trpc-fastify and orpc-fastify';
+  return 'manifests complete; zero-flag and root --config checks pass on trpc-fastify and orpc-fastify';
 });
 
 // Report.

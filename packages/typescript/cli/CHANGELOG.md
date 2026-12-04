@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release (`1.0.0` lockstep across all 9 npm and pub.dev packages) with end-to-end monorepo hardening for tRPC v11 and oRPC.
+- **Config-relative path resolution:** `tsconfig`, `entry`, `dart.outDir`, `dart.packagePath`, and `baseline` declared in `rpc-dart.config.{ts,json}` always resolve relative to the config file directory across `generate`, `watch`, `check`, `diff`, `clean`, and `doctor`; explicit CLI flags resolve relative to `cwd`.
+- **Conflicting target guards & safe writes:** Rejects duplicate/overlapping `dart.outDir` or `baseline` targets; validates manifest-owned paths stay inside `outDir` before deletion; serializes concurrent `generate` calls with unique temp files and a per-output lockfile.
+- **Monorepo `watch` & `init`:** `watch` tracks imported workspace source files outside the API directory, queues saves arriving during extraction, avoids double extraction, and reports watcher errors. `init` discovers `apps/*` and `packages/*` Dart/Flutter targets, picks the nearest `tsconfig.json`, refuses to overwrite `.ts` or `.json` configs, and lists ambiguous candidates.
+- **Consistent policies & version drift checks:** Fixed `checkContract` policy forwarding; `diff` and `doctor` forward `policies` and `transformer`; `check` detects `manifest.generatorVersion` upgrades cleanly.
+- **Multi-target `diff` & structural compatibility fixes:** Multi-project configs automatically use per-target snapshots (`ir.snapshot.<name>.json` or configured `baseline`). Fixed inverted `optional -> required` input check, nested `$ref` dereferencing, scalar inputs, enums, input nullability, output optionality, typed errors, protocol/transformer changes, and subscription resume support, with explicit `impact` (`source` | `wire` | `both` | `none`).
+- Packaged `CHANGELOG.md` and explicit `engines.node >= 20` metadata.
+
 ## 0.3.0
 
 - New `adapter: 'trpc' | 'orpc' | 'auto'` target option and `--adapter` flag across `generate`, `watch`, `check`, `diff`, and `doctor`; `auto` (default) probes the export's router shape (`_def` vs `~orpc`) and dispatches to the matching adapter.

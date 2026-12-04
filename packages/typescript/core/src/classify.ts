@@ -310,6 +310,14 @@ export class TypeClassifier {
       (t) => !(t.flags & (this.ts.TypeFlags.Null | this.ts.TypeFlags.Undefined)),
     );
     if (members.length === 0) return { kind: 'unknown' };
+    // TypeScript expands `boolean` into `false | true` inside unions such as
+    // `boolean | undefined` (`flag?: boolean`) or `boolean | null`.
+    if (
+      members.length === 2 &&
+      members.every((t) => (t.flags & this.ts.TypeFlags.BooleanLiteral) !== 0)
+    ) {
+      return 'boolean';
+    }
     const allLiterals = members.every(
       (t) =>
         (t.flags & (this.ts.TypeFlags.StringLiteral | this.ts.TypeFlags.NumberLiteral)) !== 0,
@@ -411,11 +419,9 @@ export class TypeClassifier {
     );
     if (rest.length === 0) return { stripped: type, nullable: hasNull };
     if (rest.length === 1) return { stripped: rest[0]!, nullable: hasNull };
-    // Multiple value members plus a nullish member cannot be rebuilt without
-    // a public checker union API - surface it rather than guessing.
-    throw fail('RPCDART0201', 'union with value members and nullish members cannot be decoded', 'restructure the union', {
-      procedurePath: this.currentProcedure,
-    });
+    // Let classifyUnion handle multi-member unions (boolean = true | false,
+    // literal enums, discriminated unions) after stripping nullish members.
+    return { stripped: type, nullable: hasNull };
   }
 
   private typeArgument(type: tsTypes.Type, index: number): tsTypes.Type | undefined {

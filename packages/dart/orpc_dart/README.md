@@ -13,7 +13,7 @@ transports (HTTP batching, SuperJSON, WebSocket) are not re-exported.
 
 ```yaml
 dependencies:
-  orpc_dart: ^0.3.0
+  orpc_dart: ^1.0.0
 ```
 
 For Flutter widgets (`ValueListenable` bridges, subscription controllers), add

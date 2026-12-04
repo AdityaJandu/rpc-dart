@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release (`1.0.0` lockstep across all 9 npm and pub.dev packages).
+- Verified end-to-end across standalone tRPC v11 and oRPC consumer monorepos (shared `api_client_dart` package + Flutter apps + browser clients).
+
 ## 0.3.0
 
 - oRPC transport: `OrpcLink` speaks the RPCHandler/RPCLink wire — slash-delimited pathname routing, `{json, meta}` envelopes with oRPC 1.x numeric tags (string tags decoded for 2.x compatibility), GET `?data=` queries with POST fallback, multipart uploads with indexed file maps, root-file and nested-file multipart responses, headerless binary passthrough, and SSE event-iterator streaming (`message`/`done`/`error`, keepalive comments, `last-event-id` resume).

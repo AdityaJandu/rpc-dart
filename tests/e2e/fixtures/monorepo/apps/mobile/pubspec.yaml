@@ -1,0 +1,21 @@
+name: acme_mobile
+description: Reference Flutter mobile app consuming the shared api_client_dart package.
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  api_client_dart:
+    path: ../../packages/api_client_dart
+  trpc_dart: ^1.0.0
+  trpc_flutter: ^1.0.0
+  orpc_dart: ^1.0.0
+  orpc_flutter: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0

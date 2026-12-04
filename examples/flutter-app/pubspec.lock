@@ -137,14 +137,14 @@ packages:
       path: "../../packages/dart/orpc_dart"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "1.0.0"
   orpc_flutter:
     dependency: "direct main"
     description:
       path: "../../packages/dart/orpc_flutter"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "1.0.0"
   path:
     dependency: transitive
     description:
@@ -212,14 +212,14 @@ packages:
       path: "../../packages/dart/trpc_dart"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "1.0.0"
   trpc_flutter:
     dependency: "direct main"
     description:
       path: "../../packages/dart/trpc_flutter"
       relative: true
     source: path
-    version: "0.3.0"
+    version: "1.0.0"
   typed_data:
     dependency: transitive
     description:

@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import type { ExtractPolicies } from '@rpc-dart/trpc-adapter';
 import { selectAdapter, type AdapterChoice } from '../adapter.js';
 
 export interface DoctorCheck {
@@ -13,6 +14,8 @@ export interface DoctorOptions {
   entryFile?: string;
   exportName?: string;
   adapter?: AdapterChoice;
+  transformer?: 'superjson' | 'json';
+  policies?: ExtractPolicies;
   /** Path to a Dart package whose pubspec version should match the CLI's. */
   dartPackagePath?: string;
 }
@@ -45,11 +48,15 @@ export async function doctorChecks(options: DoctorOptions = {}): Promise<DoctorC
         entryFile: options.entryFile,
         exportName: options.exportName,
         adapter: options.adapter,
+        transformer: options.transformer,
+        policies: options.policies,
       });
       await adapter.extract({
         tsconfigPath: options.tsconfigPath ?? '',
         entryFile: options.entryFile,
         exportName: options.exportName,
+        transformer: options.transformer,
+        policies: options.policies,
       });
       checks.push({ name: 'router-export', status: 'pass', detail: `${options.exportName} extracted (${adapter.kind})` });
     } catch (error) {

@@ -31,7 +31,7 @@ Add `trpc_dart` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  trpc_dart: ^0.3.0
+  trpc_dart: ^1.0.0
 ```
 
 Then run:

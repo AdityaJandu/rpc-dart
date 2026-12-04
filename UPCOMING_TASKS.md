@@ -59,7 +59,16 @@ Project tracker for shipped milestones and upcoming engineering work. Contributi
 - [x] `orpc_flutter` facade package: re-exports `orpc_dart` plus the `trpc_flutter` `ValueListenable` bridge for Flutter oRPC clients
 - [x] Typed `.errors()` decoding: generated sealed error unions expose `static XError? fromException(RpcException)` — `null` for non-defined errors, the matching variant (or `Unknown`) for defined errors, and nullable `data` (`T?`) that tolerates missing payloads
 
-## Milestone v0.4.0 — Developer tooling & ecosystem
+## Shipped & verified in Milestone v1.0.0 — Stable monorepo release
+
+- [x] Standalone multi-package consumer monorepo E2E suite (`apps/server`, `apps/web`, `apps/mobile`, `packages/application`, `packages/api`, `packages/api-client`, `packages/api_client_dart`) verified over the live wire for both tRPC v11 and oRPC using packed npm tarballs and real headless Chrome browser smoke
+- [x] Config-relative path resolution across all 7 CLI commands, conflicting target guards, manifest path-ownership validation, concurrent generation locking, generator version drift detection, and monorepo `init` discovery
+- [x] Cross-package workspace `watch` tracking via extracted TypeScript `sourceFiles`, queued save-during-extraction passes, and error recovery without restart
+- [x] Per-target snapshots for multi-project `diff` plus fixed structural compatibility matrix (`impact`: `source` | `wire` | `both` | `none`)
+- [x] Compiler fixes: optional/nullable `boolean` and nullable union classification, union-scoped oRPC error variant class names (preventing `ambiguous_export`), and strict `package:lints/recommended.yaml` compliance (`@override` + flow-control braces) in generated Dart
+- [x] Copyable monorepo guide (`docs/guides/monorepo-and-ci.md`), v0.3.0 → v1.0.0 migration guide (`docs/guides/migrating-to-v1.md`) with automated upgrade and backwards-compatibility tests, and RC/tag-locked release automation
+
+## Post-1.0 — Developer tooling & ecosystem
 
 - [ ] Flutter DevTools extension: network inspector for batched requests, active subscriptions, query cache tree, invalidation timeline
 - [ ] VS Code / Cursor problem matcher wiring for `RPCDART0xxx` diagnostics in the Problems panel

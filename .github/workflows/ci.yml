@@ -44,7 +44,14 @@ jobs:
           pnpm -r typecheck
 
       - name: TypeScript & E2E test suites
+        env:
+          RPC_DART_REQUIRE_DART: "1"
         run: pnpm -r --workspace-concurrency=1 test
+
+      - name: Root-level config binding drift checks
+        run: |
+          node packages/typescript/cli/bin/rpc-dart.js check --config examples/trpc-fastify/rpc-dart.config.json
+          node packages/typescript/cli/bin/rpc-dart.js check --config examples/orpc-fastify/rpc-dart.config.json
 
       - name: Dart & Flutter formatting
         run: |

@@ -1,13 +1,17 @@
 {
   "name": "@rpc-dart/orpc-adapter",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "oRPC extraction adapter: contract/router probe, inference harness, and Contract IR normalizer.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

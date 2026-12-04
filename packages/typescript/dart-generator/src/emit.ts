@@ -11,6 +11,7 @@ import type {
   TypeRef,
 } from '@rpc-dart/core';
 import {
+  dartPascal,
   fieldName,
   modelFileName,
   procClassName,
@@ -359,8 +360,11 @@ function planField(em: Emitter, f: FileCtx, field: FieldDef, parentModel = ''): 
     plan.toJsonEntry = null;
     plan.toJsonStatements = [
       `final ${name}Value = ${name};`,
-      `if (${name}Value is RpcPresent<${T}>) json[${wire}] = ${encodeValue(em, f, `${name}Value.value`, field.type)};`,
-      `else if (${name}Value is RpcNull<${T}>) json[${wire}] = null;`,
+      `if (${name}Value is RpcPresent<${T}>) {`,
+      `  json[${wire}] = ${encodeValue(em, f, `${name}Value.value`, field.type)};`,
+      `} else if (${name}Value is RpcNull<${T}>) {`,
+      `  json[${wire}] = null;`,
+      '}',
     ];
     return plan;
   }
@@ -372,7 +376,9 @@ function planField(em: Emitter, f: FileCtx, field: FieldDef, parentModel = ''): 
     plan.fromJson = `${name}: RpcJson.optionalField(json, ${wire}, ${decoder}, model: ${JSON.stringify(parentModel)}),`;
     plan.toJsonEntry = null;
     plan.toJsonStatements = [
-      `if (${name} != null) json[${wire}] = ${encodeValue(em, f, `${name}!`, field.type)};`,
+      `if (${name} != null) {`,
+      `  json[${wire}] = ${encodeValue(em, f, `${name}!`, field.type)};`,
+      '}',
     ];
     return plan;
   }
@@ -563,6 +569,16 @@ function errorDataExpr(em: Emitter, f: FileCtx, type: TypeRef): string {
   return `error.data == null ? null : ${decoder}(${source}, r'$.data')`;
 }
 
+function variantClassName(
+  union: DiscriminatedUnionDef,
+  variant: { tag: string | number },
+  variantDef: ObjectDef,
+): string {
+  return variantDef.name.startsWith(union.name)
+    ? variantDef.name
+    : `${union.name}${dartPascal(String(variant.tag))}`;
+}
+
 function renderFromException(em: Emitter, f: FileCtx, def: DiscriminatedUnionDef): void {
   f.trpcSymbols.add('RpcException');
   add(f, '  /// Decodes a defined oRPC error carried by [error] into its typed variant.');
@@ -572,7 +588,7 @@ function renderFromException(em: Emitter, f: FileCtx, def: DiscriminatedUnionDef
   add(f, '    switch (error.code) {');
   for (const variant of def.variants) {
     const variantDef = defByRef(em, variant.object) as ObjectDef;
-    const variantName = namedName(variantDef);
+    const variantName = variantClassName(def, variant, variantDef);
     add(f, `      case ${JSON.stringify(variant.tag)}:`);
     add(f, `        return ${variantName}(`);
     for (const fl of variantDef.fields.filter((x) => x.name !== def.tagField)) {
@@ -609,7 +625,8 @@ function renderUnion(em: Emitter, def: DiscriminatedUnionDef): FileCtx {
   add(f);
   add(f, `  factory ${def.name}.fromJson(Map<String, Object?> json) => switch (json[${JSON.stringify(def.tagField)}]) {`);
   for (const variant of def.variants) {
-    const variantName = namedName(defByRef(em, variant.object));
+    const variantDef = defByRef(em, variant.object) as ObjectDef;
+    const variantName = variantClassName(def, variant, variantDef);
     add(f, `        ${JSON.stringify(variant.tag)} => ${variantName}.fromJson(json),`);
   }
   add(f, `        _ => ${def.name}Unknown.fromJson(json),`);
@@ -627,7 +644,7 @@ function renderUnion(em: Emitter, def: DiscriminatedUnionDef): FileCtx {
   add(f);
   for (const variant of def.variants) {
     const variantDef = defByRef(em, variant.object) as ObjectDef;
-    renderVariant(em, f, def, variantDef);
+    renderVariant(em, f, def, variant.tag, variantDef);
   }
   add(f, `final class ${def.name}Unknown extends ${def.name} {`);
   add(f, `  const ${def.name}Unknown(this.raw);`);
@@ -653,8 +670,14 @@ function renderUnion(em: Emitter, def: DiscriminatedUnionDef): FileCtx {
   return f;
 }
 
-function renderVariant(em: Emitter, f: FileCtx, union: DiscriminatedUnionDef, variantDef: ObjectDef): void {
-  const className = variantDef.name;
+function renderVariant(
+  em: Emitter,
+  f: FileCtx,
+  union: DiscriminatedUnionDef,
+  tag: string | number,
+  variantDef: ObjectDef,
+): void {
+  const className = variantClassName(union, { tag }, variantDef);
   const fields = variantDef.fields.filter((fl) => fl.name !== union.tagField);
   const plans = fields.map((fl) => planField(em, f, fl, className));
   add(f, `final class ${className} extends ${union.name} {`);
@@ -709,7 +732,7 @@ function renderVariant(em: Emitter, f: FileCtx, union: DiscriminatedUnionDef, va
   add(f, '  @override');
   add(f, '  Map<String, Object?> toJson() {');
   add(f, '    final json = <String, Object?>{');
-  add(f, `      ${JSON.stringify(union.tagField)}: ${JSON.stringify(union.variants.find((v) => namedName(defByRef(em, v.object)) === className)!.tag)},`);
+  add(f, `      ${JSON.stringify(union.tagField)}: ${JSON.stringify(tag)},`);
   for (const p of plans) {
     if (p.toJsonEntry !== null) add(f, `      ${p.toJsonEntry}`);
   }
@@ -869,6 +892,7 @@ function renderProcedure(em: Emitter, path: string): FileCtx {
   if (isQuery) {
     add(f);
     f.trpcSymbols.add('RpcQueryRef');
+    add(f, '  @override');
     add(f, `  RpcQueryRef<${outputDart}> watch(${inputParam}${progressParams}) {`);
     add(f, `    return _client.cache.watch<${outputDart}>(`);
     add(f, hasInput ? '      queryKey(input),' : '      queryKey,');

@@ -39,6 +39,8 @@ export interface ExtractOptions {
 export interface ExtractResult {
   ir: ContractIR;
   diagnostics: RpcDartDiagnostic[];
+  /** Non-node_modules source files loaded by the TypeScript program. */
+  sourceFiles: string[];
 }
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8')) as { version: string };
@@ -210,7 +212,12 @@ export async function extractContract(options: ExtractOptions): Promise<ExtractR
     entries,
   });
 
-  return { ir, diagnostics };
+  const sourceFiles = program
+    .getSourceFiles()
+    .map((sf) => path.resolve(sf.fileName))
+    .filter((f) => f !== path.resolve(harnessPath) && !f.includes(`${path.sep}node_modules${path.sep}`));
+
+  return { ir, diagnostics, sourceFiles };
 }
 
 function isVoidish(type: ts.Type): boolean {

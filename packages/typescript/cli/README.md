@@ -147,7 +147,7 @@ In your Flutter or Dart project, add [`trpc_dart`](https://pub.dev/packages/trpc
 
 ```yaml
 dependencies:
-  trpc_dart: ^0.3.0
+  trpc_dart: ^1.0.0
 ```
 
 Initialize the client with the generated `Api` class:

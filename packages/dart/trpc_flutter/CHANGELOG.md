@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release (`1.0.0` lockstep across all 9 npm and pub.dev packages).
+- `trpc_dart` constraint updated to `^1.0.0`.
+
 ## 0.3.0
 
 - Synchronized v0.3.0 lockstep release with `trpc_dart` 0.3.0 (oRPC transport, binary/multipart transfers, progress callbacks). No API changes in the Flutter bridge itself.

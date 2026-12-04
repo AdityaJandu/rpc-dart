@@ -9,6 +9,7 @@ export type AdapterChoice = 'trpc' | 'orpc' | 'auto';
 export interface AdapterExtractResult {
   ir: ContractIR;
   diagnostics: RpcDartDiagnostic[];
+  sourceFiles?: string[];
 }
 
 export interface AdapterExtractOptions {

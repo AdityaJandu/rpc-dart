@@ -104,8 +104,8 @@ SuperJSON, WebSocket). Add it to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  orpc_dart: ^0.3.0          # pure Dart oRPC runtime (web-safe, no Flutter required)
-  orpc_flutter: ^0.3.0       # optional Flutter bridge: orpc_dart + ValueListenable
+  orpc_dart: ^1.0.0          # pure Dart oRPC runtime (web-safe, no Flutter required)
+  orpc_flutter: ^1.0.0       # optional Flutter bridge: orpc_dart + ValueListenable
 ```
 
 `orpc_flutter` re-exports `orpc_dart` plus the `trpc_flutter` `ValueListenable`

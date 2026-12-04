@@ -1,0 +1,17 @@
+{
+  "name": "acme-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:packages": "pnpm --filter @acme/application build",
+    "generate": "rpc-dart generate",
+    "check": "rpc-dart check",
+    "diff": "rpc-dart diff --fail-on-breaking",
+    "build:web": "pnpm --filter @acme/web build",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "rpc-dart": "1.0.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -3,7 +3,8 @@ name: Release
 on:
   push:
     tags:
-      - "v*.*.*"
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-*"
 
 permissions:
   contents: read
@@ -23,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: "https://registry.npmjs.org"
           cache: pnpm
 
@@ -35,19 +36,41 @@ jobs:
           pnpm -r build
           pnpm -r typecheck
 
-      - name: Pre-release audit
+      - name: Pre-release audit & tag/version lockstep check
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
         run: pnpm run audit:release
 
-      - name: Publish to npm with provenance (idempotent)
+      - name: Publish to npm with provenance (idempotent, RC-aware dist-tag)
         run: |
+          VER=$(node -p "require('./packages/typescript/core/package.json').version")
+          TAG_ARGS=""
+          if [[ "$VER" == *-* ]]; then
+            TAG_ARGS="--tag next"
+            echo "Prerelease version detected (${VER}) — publishing under npm dist-tag 'next'"
+          fi
+
+          wait_npm() {
+            local pkg="$1"
+            for attempt in $(seq 1 18); do
+              if npm view "${pkg}@${VER}" version >/dev/null 2>&1; then
+                return 0
+              fi
+              echo "Waiting for ${pkg}@${VER} to propagate on npm (attempt ${attempt}/18)..."
+              sleep 5
+            done
+            echo "Timed out waiting for ${pkg}@${VER} on npm"
+            return 1
+          }
+
           for dir in "packages/typescript/core" "packages/typescript/trpc-adapter" "packages/typescript/orpc-adapter" "packages/typescript/dart-generator" "packages/typescript/cli"; do
             pkg=$(node -p "require('./${dir}/package.json').name")
-            VER=$(node -p "require('./${dir}/package.json').version")
             if npm view "${pkg}@${VER}" version >/dev/null 2>&1; then
               echo "✓ ${pkg}@${VER} is already published on npm — skipping"
             else
               echo "Publishing ${pkg}@${VER} from ${dir}..."
-              pnpm --filter "./${dir}" publish --access public --no-git-checks --provenance
+              pnpm --filter "./${dir}" publish --access public --no-git-checks --provenance ${TAG_ARGS}
+              wait_npm "${pkg}"
             fi
           done
 
@@ -61,13 +84,23 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Setup Flutter & Dart
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
+      - name: Verify tag matches package versions
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          VER=$(node -p "require('./packages/typescript/core/package.json').version")
+          if [ "${RELEASE_TAG}" != "v${VER}" ]; then
+            echo "Tag ${RELEASE_TAG} does not match package version v${VER}"
+            exit 1
+          fi
 
       - name: Prepare Dart manifests for standalone publishing
         run: node scripts/prepare-publish.mjs
@@ -83,41 +116,53 @@ jobs:
 
           VER=$(node -p "require('./packages/typescript/core/package.json').version")
 
-          exists() { curl -fsSL "https://pub.dev/api/packages/$1/versions/${VER}" >/dev/null 2>&1; }
+          # Distinguish 200 (published), 404 (not published), and unexpected errors (network/5xx).
+          check_pub_status() {
+            local status
+            status=$(curl -sS -o /dev/null -w "%{http_code}" "https://pub.dev/api/packages/$1/versions/${VER}")
+            if [ "$status" = "200" ]; then return 0; fi
+            if [ "$status" = "404" ]; then return 1; fi
+            echo "Unexpected HTTP ${status} checking pub.dev for $1@${VER}" >&2
+            return 2
+          }
+
           wait_for() {
             for attempt in $(seq 1 24); do
-              if exists "$1"; then return 0; fi
+              if check_pub_status "$1"; then return 0; fi
               echo "Waiting for $1@${VER} to propagate on pub.dev CDN (attempt ${attempt}/24)..."
               sleep 10
             done
             echo "Timed out waiting for $1@${VER}"; return 1
           }
 
+          publish_one() {
+            local pkg="$1"
+            local tool="$2"
+            local status_rc=0
+            check_pub_status "$pkg" || status_rc=$?
+            if [ "$status_rc" -eq 0 ]; then
+              echo "✓ ${pkg}@${VER} is already published on pub.dev — skipping"
+              return 0
+            elif [ "$status_rc" -eq 2 ]; then
+              return 1
+            fi
+            if [ "$tool" = "flutter" ]; then
+              (cd "packages/dart/${pkg}" && flutter pub get && { git checkout -- analysis_options.yaml 2>/dev/null || true; } && dart pub publish --force)
+            else
+              (cd "packages/dart/${pkg}" && dart pub get && dart pub publish --force)
+            fi
+          }
+
           # 1. Engine first: trpc_dart has no sibling dependencies.
-          if exists trpc_dart; then
-            echo "✓ trpc_dart@${VER} is already published on pub.dev — skipping"
-          else
-            (cd packages/dart/trpc_dart && dart pub get && dart pub publish --force)
-          fi
+          publish_one trpc_dart dart
           wait_for trpc_dart
 
           # 2. trpc_flutter and orpc_dart depend only on trpc_dart.
-          if exists trpc_flutter; then
-            echo "✓ trpc_flutter@${VER} is already published on pub.dev — skipping"
-          else
-            (cd packages/dart/trpc_flutter && flutter pub get && { git checkout -- analysis_options.yaml 2>/dev/null || true; } && dart pub publish --force)
-          fi
-          if exists orpc_dart; then
-            echo "✓ orpc_dart@${VER} is already published on pub.dev — skipping"
-          else
-            (cd packages/dart/orpc_dart && dart pub get && dart pub publish --force)
-          fi
+          publish_one trpc_flutter flutter
+          publish_one orpc_dart dart
           wait_for trpc_flutter
           wait_for orpc_dart
 
           # 3. orpc_flutter depends on orpc_dart and trpc_flutter.
-          if exists orpc_flutter; then
-            echo "✓ orpc_flutter@${VER} is already published on pub.dev — skipping"
-          else
-            (cd packages/dart/orpc_flutter && flutter pub get && { git checkout -- analysis_options.yaml 2>/dev/null || true; } && dart pub publish --force)
-          fi
+          publish_one orpc_flutter flutter
+          wait_for orpc_flutter

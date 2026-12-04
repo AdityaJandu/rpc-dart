@@ -1,0 +1,31 @@
+{
+  "name": "@acme/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./trpc": {
+      "types": "./src/trpc.ts",
+      "import": "./src/trpc.ts"
+    },
+    "./orpc-contract": {
+      "types": "./src/orpc-contract.ts",
+      "import": "./src/orpc-contract.ts"
+    },
+    "./orpc": {
+      "types": "./src/orpc.ts",
+      "import": "./src/orpc.ts"
+    }
+  },
+  "dependencies": {
+    "@acme/application": "workspace:*",
+    "@orpc/contract": "1.16.3",
+    "@orpc/server": "1.16.3",
+    "@trpc/server": "11.28.0",
+    "superjson": "2.2.3",
+    "zod": "3.25.76"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

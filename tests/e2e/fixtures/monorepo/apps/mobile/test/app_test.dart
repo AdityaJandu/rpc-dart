@@ -1,6 +1,6 @@
 import 'package:acme_mobile/main.dart';
 import 'package:api_client_dart/api_client_dart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trpc_dart/trpc_dart.dart';
 
@@ -25,7 +25,10 @@ void main() {
     final api = Api(client);
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: RecordHealthBanner(api: api))),
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: RecordHealthBanner(api: api),
+      ),
     );
     await tester.pumpAndSettle();
 

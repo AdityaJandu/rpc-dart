@@ -1,6 +1,6 @@
 import 'package:api_client_dart/api_client_dart.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:trpc_dart/trpc_dart.dart';
 import 'package:trpc_flutter/trpc_flutter.dart';
 
@@ -37,5 +37,10 @@ class _RecordHealthBannerState extends State<RecordHealthBanner> {
 
 void main() {
   final api = createAcmeTrpcApi(endpoint: Uri.parse('http://127.0.0.1:8787/trpc'));
-  runApp(MaterialApp(home: Scaffold(body: RecordHealthBanner(api: api))));
+  runApp(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: RecordHealthBanner(api: api),
+    ),
+  );
 }
